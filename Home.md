@@ -34,23 +34,21 @@ bool goToThird = 0; /* obsluz trzecia kolejke */
 W tym pliku dodam definicje funkcji `is_proc_ready(rp)` - przyda sie przy wywolaniach `setqueueNum` oraz `getqueueNum`
 Zmodyfikuje wywołania:
 * `pick_proc `
-+ Przegladamy liste `rdy_head[USER_Q]` w while
-+ Wykonujemy zadania inkrementujac toRunInFirst Jezeli `toRunInFirst == totalInFirst` to 
-nastepnym wywolaniu wykonujemy proces z drugiej kolejki `goToSecond=TRUE` .
-+ Wykonujemy po jednym zadaniu z drugiej kolejki, inkrementujemy `toRunInSecond` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInSecond == totalInSecond` to w nastepnym wywolaniu ustawiamy `goToThird=TRUE`
-+ Wykonujemy po jednym zadaniu z trzeciej kolejki, inkrementujemy `toRunInThird` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInThird == totalInThird` to w nastepnym wywolaniu ustawiamy `goToFirst=TRUE`
+	+ Przegladamy liste `rdy_head[USER_Q]` w while
+	+ Wykonujemy zadania inkrementujac toRunInFirst Jezeli `toRunInFirst == totalInFirst` to nastepnym wywolaniu wykonujemy proces z drugiej kolejki `goToSecond=TRUE` .
+	+ Wykonujemy po jednym zadaniu z drugiej kolejki, inkrementujemy `toRunInSecond` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInSecond == totalInSecond` to w nastepnym wywolaniu ustawiamy `goToThird=TRUE`
+	+ Wykonujemy po jednym zadaniu z trzeciej kolejki, inkrementujemy `toRunInThird` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInThird == totalInThird` to w nastepnym wywolaniu ustawiamy `goToFirst=TRUE`
 * `ready` 
 Dla przykładu:
-+ Inkrementujemy totalInFirst 
-+ Dodajemy procesu do listy gotowych procesów. Przy czym w taki sposób aby procesy z kolejki 1 były na początku. Potem procesy z kolejki drugiej a na końcu te z trzeciej.
-Takie podejście jest bardziej optymalne. Jest tak ponieważ procesy z kolejki pierwszej są wybierane najczęsciej. Dzięki temu, że są na początku listy średni czas jej przeszukiwania zmaleje.
+	+ Inkrementujemy totalInFirst 
+	+ Dodajemy procesu do listy gotowych procesów. Przy czym w taki sposób aby procesy z kolejki 1 były na początku. Potem procesy z kolejki drugiej a na końcu te z trzeciej.Takie podejście jest bardziej optymalne. Jest tak ponieważ procesy z kolejki pierwszej są wybierane najczęsciej. Dzięki temu, że są na początku listy średni czas jej przeszukiwania zmaleje.
 * `unready` 
 Dla przykładu:
-+ Dekrementujemy `totalInFirst` 
-+ Usuwamy procesz z listy gotowych procesów. 
-+ Aktualizujemy `toRunInFirst`
+	+ Dekrementujemy `totalInFirst` 
+	+ Usuwamy procesz z listy gotowych procesów. 
+	+ Aktualizujemy `toRunInFirst`
 * `sched` 
-+ Komentuje sekcje odpowiedzialna za szeregowanie procesów
+	+ Komentuje sekcje odpowiedzialna za szeregowanie procesów
 ### /usr/src/kernel/proto.h
 Dodajemy prototyp
 `_PROTOTYPE( unsigned short is_proc_ready, (struct proc * rp) );`
