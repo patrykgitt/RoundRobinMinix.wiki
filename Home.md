@@ -40,7 +40,7 @@ Zmodyfikuje wywołania:
 	+ Wykonujemy po jednym zadaniu z trzeciej kolejki, inkrementujemy `toRunInThird` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInThird == totalInThird` to w nastepnym wywolaniu ustawiamy `goToFirst=TRUE`
 * `ready` 
 Dla przykładu:
-	+ Inkrementujemy totalInFirst 
+	+ Inkrementujemy `totalInFirst` 
 	+ Dodajemy procesu do listy gotowych procesów. Przy czym w taki sposób aby procesy z kolejki 1 były na początku. Potem procesy z kolejki drugiej a na końcu te z trzeciej.Takie podejście jest bardziej optymalne. Jest tak ponieważ procesy z kolejki pierwszej są wybierane najczęsciej. Dzięki temu, że są na początku listy średni czas jej przeszukiwania zmaleje.
 * `unready` 
 Dla przykładu:
@@ -87,8 +87,8 @@ w ready sa dpinane do kolejki nie ma w nich znacznika ktore sa w kolcje!!!
 ### /usr/include/minix/com.h
 W tym pliku dodajemy numery wowołań, które będzie obsługiwało samo jądro.
 <pre>
-# define SYS_GETLOT 22 /* fcn code for sys_getlot(proc) */
-# define SYS_SETLOT 23 /* fcn code for sys_setlot(proc, newlot) */
+# define SYS_GETQUEUENUM 22 /* fcn code for sys_getlot(proc) */
+# define SYS_SETQUEUENUM 23 /* fcn code for sys_setlot(proc, newlot) */
 </pre>
 
 ### /usr/src/kernel/system.c
@@ -118,7 +118,7 @@ Na dole dodajemy nasze wywołania.
 Musimy uzupełnić tabelę modułu FS o dwa wywołania. Nie są one jednak implementowane w tym module, więc zamiast nazw funkcji podajemy puste odwołania – no_sys.
 <pre>
 no_sys, /* 78 = unused */
-no_sys, /* 79 = unued */
+no_sys, /* 79 = unused */
 </pre>
 ### /usr/src/mm/table.c
 Funkcje obsługiwane przez moduł MM - dodajemy rozwiązania ich nazw.
@@ -173,6 +173,6 @@ Cele programu test:
 * wykonywac operacje
 * zakonczyc sie
 
-
-
+Skrypt uruchamiamy poprzez 
+> ./test PRIORYTET
 
