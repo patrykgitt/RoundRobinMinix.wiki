@@ -19,7 +19,8 @@ unsigned char indexInQueue;  /*jego numer w kolejce*/
 </pre>
 ### /usr/src/kernel/proc.c
 Zmienna `totalInFirst` przechowuje liczbe procesow w pierwszej kolecje.
-Zmienna `toRunInFirst przechowuje indekes procesu w kolejce, proces ten zostanie uruchomiony jako nastepny.
+Zmienna `toRunInFirst` przechowuje indekes procesu w kolejce, proces ten zostanie uruchomiony jako nastepny.
+Każda z trzech kolejek ma swoje zmienne.
 <pre>
 unsigned short totalInFirst = 0; /* Na początku nie ma żadnego procesu, więc kolejka jest pusta */ 
 unsigned short totalInSecond = 0; /* Na początku nie ma żadnego procesu, więc kolejka jest pusta */ 
@@ -42,7 +43,7 @@ Implementacja znajdzie sie w pliku `proc.c`
 	xp = rdy_head[USER_Q];
 	while(xp != NIL_PROC)
 	{
-		if(xp == rp)
+	        if(xp == rp)
 			return 1;
 		xp = xp->p_nextready;	
 	}
