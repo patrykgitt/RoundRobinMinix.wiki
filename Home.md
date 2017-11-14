@@ -1,9 +1,11 @@
-# SZEREGOWANIE PROCESÓW WEDŁUG ALGORYTMU ROUND ROBIN Z PRIORYTETYZACJĄ
+SZEREGOWANIE PROCESÓW WEDŁUG ALGORYTMU ROUND ROBIN Z PRIORYTETYZACJĄ
 ------------------------------------------------------
 Wady:
-
+* Tylko trzy stopnie priorytetu
+* Słabsza obsługa procesów obliczeniowych, algorytm nie przewiduje tego że taki proces bedzie potrzebowal wiecej czasu procesora do ukończenia.
 Zalety:
-
+* Mała złożoność obliczeniowa
+* Dobra obsługa procesów interaktywnych
 ------------------------------------------------------
 # OPIS IMPLEMENTACJI
 
@@ -175,4 +177,3 @@ Cele programu test:
 
 Skrypt uruchamiamy poprzez 
 > ./test PRIORYTET
-
