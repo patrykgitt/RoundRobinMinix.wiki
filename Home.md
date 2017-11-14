@@ -15,7 +15,6 @@ Naszemu systemowi szeregowania podlegają jedynie procesu USER.
 W tym pliku dodajemy do struktury procesu `proc`
 <pre>
 unsigned char queueNum; /*numer kolejki w której jest*/
-unsigned char indexInQueue;  /*jego numer w kolejce*/
 </pre>
 ### /usr/src/kernel/proc.c
 Zmienna `totalInFirst` przechowuje liczbe procesow w pierwszej kolecje.
@@ -28,13 +27,30 @@ unsigned short totalInThird = 0; /* Na początku nie ma żadnego procesu, więc 
 unsigned short toRunInFirst = 0; /* Na początku nie ma żadnego procesu, więc nie ma procesu wyznaczonego do działania */ 
 unsigned short toRunInSecond = 0; /* Na początku nie ma żadnego procesu, więc nie ma procesu wyznaczonego do działania */ 
 unsigned short toRunInThird = 0; /* Na początku nie ma żadnego procesu, więc nie ma procesu wyznaczonego do działania */ 
+bool goToFirst = 0; /* obsluz trzecia kolejke */
+bool goToSecond = 0; /* obsluz trzecia kolejke */
+bool goToThird = 0; /* obsluz trzecia kolejke */
 </pre>
-W tym pliku dodam definicje funkcji `is_proc_ready(rp)` oraz zmodyfikuje wywołania:
-* pick_proc 
-* ready 
-* unready 
-* sched 
-
+W tym pliku dodam definicje funkcji `is_proc_ready(rp)` - przyda sie przy wywolaniach `setqueueNum` oraz `getqueueNum`
+Zmodyfikuje wywołania:
+* `pick_proc `
++ Przegladamy liste `rdy_head[USER_Q]` w while
++ Wykonujemy zadania inkrementujac toRunInFirst Jezeli `toRunInFirst == totalInFirst` to 
+nastepnym wywolaniu wykonujemy proces z drugiej kolejki `goToSecond=TRUE` .
++ Wykonujemy po jednym zadaniu z drugiej kolejki, inkrementujemy `toRunInSecond` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInSecond == totalInSecond` to w nastepnym wywolaniu ustawiamy `goToThird=TRUE`
++ Wykonujemy po jednym zadaniu z trzeciej kolejki, inkrementujemy `toRunInThird` i wracamy do pierwszej `goToFirst=TRUE`. Jezeli `toRunInThird == totalInThird` to w nastepnym wywolaniu ustawiamy `goToFirst=TRUE`
+* `ready` 
+Dla przykładu:
++ Inkrementujemy totalInFirst 
++ Dodajemy procesu do listy gotowych procesów. Przy czym w taki sposób aby procesy z kolejki 1 były na początku. Potem procesy z kolejki drugiej a na końcu te z trzeciej.
+Takie podejście jest bardziej optymalne. Jest tak ponieważ procesy z kolejki pierwszej są wybierane najczęsciej. Dzięki temu, że są na początku listy średni czas jej przeszukiwania zmaleje.
+* `unready` 
+Dla przykładu:
++ Dekrementujemy `totalInFirst` 
++ Usuwamy procesz z listy gotowych procesów. 
++ Aktualizujemy `toRunInFirst`
+* `sched` 
++ Komentuje sekcje odpowiedzialna za szeregowanie procesów
 ### /usr/src/kernel/proto.h
 Dodajemy prototyp
 `_PROTOTYPE( unsigned short is_proc_ready, (struct proc * rp) );`
@@ -61,7 +77,6 @@ Implementacja znajdzie sie w pliku `proc.c`
 ### /usr/src/kernel/main.c
 Proces INIT nie powstaje przez FORK - musimy 
 <pre>
-proc[NR_TASKS+INIT_PROC_NR].indexInQueue = 1; /* Init się nie forkuje - manualnie ustawiamy mu index w kolejce na 1 */
 proc[NR_TASKS+INIT_PROC_NR].queueNum = 1; /* Init się nie forkuje - manualnie ustawiamy mu numer kolejki na 1 */
 </pre>
 W obsłudze wywołania `FORK` dodam domyślną wartość 
@@ -152,7 +167,7 @@ int setqueueNum(pid_t pid, unsigned short new_lot);
 # Implementacja testowania
 
 ### /usr/src/tmp/test.sh
-Skrypt uruchamiający równocześnie kilka programów test które zostana umieszczone w kolejkach od 1 do 3. Skrypt mierzy czas do zakonczenia tych procesów.
+Skrypt uruchamiający równocześnie kilka programów test które zostana umieszczone w kolejkach od 1 do 3. Skrypt zwraca czas do zakonczenia tych procesów.
 
 ### /usr/src/tmp/test.c
 Cele programu test:
