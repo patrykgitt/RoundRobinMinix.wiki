@@ -1,4 +1,4 @@
-SZEREGOWANIE PROCESÓW WEDŁUG ALGORYTMU ROUND ROBIN Z PRIORYTETYZACJĄ
+# SZEREGOWANIE PROCESÓW WEDŁUG ALGORYTMU ROUND ROBIN Z PRIORYTETYZACJĄ
 ------------------------------------------------------
 Wady:
 
@@ -87,8 +87,8 @@ w ready sa dpinane do kolejki nie ma w nich znacznika ktore sa w kolcje!!!
 ### /usr/include/minix/com.h
 W tym pliku dodajemy numery wowołań, które będzie obsługiwało samo jądro.
 <pre>
-# define SYS_GETQUEUENUM 22 /* fcn code for sys_getlot(proc) */
-# define SYS_SETQUEUENUM 23 /* fcn code for sys_setlot(proc, newlot) */
+# define SYS_GETQUEUENUM 22 /* fcn code for sys_getqueueNum(proc) */
+# define SYS_SETQUEUENUM 23 /* fcn code for sys_setqueueNum(proc, newlot) */
 </pre>
 
 ### /usr/src/kernel/system.c
@@ -123,8 +123,8 @@ no_sys, /* 79 = unused */
 ### /usr/src/mm/table.c
 Funkcje obsługiwane przez moduł MM - dodajemy rozwiązania ich nazw.
 <pre>
-do_getlot, /* 78 = getqueueNum */
-do_setlot, /* 79 = setqueueNum */
+do_getqueueNum, /* 78 = getqueueNum */
+do_setqueueNum, /* 79 = setqueueNum */
 </pre>
 ### /usr/src/mm/proto.h
 W sekcji main.c dodajemy prototypy:
